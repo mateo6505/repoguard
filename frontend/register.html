@@ -1,1 +1,60 @@
-<!-- Owner: feature/frontend-ui | Purpose: User registration page -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Register — RepoGuard</title>
+  <link rel="stylesheet" href="./css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="./index.html" class="brand">
+        <span class="brand-mark" aria-hidden="true">RG</span>
+        <span class="brand-name">RepoGuard</span>
+      </a>
+      <nav class="nav-links" aria-label="Auth navigation">
+        <a href="./login.html" class="nav-link">Login</a>
+        <a href="./register.html" class="nav-link active">Register</a>
+        <span id="mode-badge" class="mode-pill">Mock Mode</span>
+        <button id="theme-toggle" type="button" class="btn btn-ghost btn-sm">Dark Mode</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container main-content auth-main">
+    <section class="card auth-card">
+      <h1>Create an account</h1>
+      <p class="subtitle">Register to start scanning repositories with Semgrep, Gitleaks, and Trivy.</p>
+
+      <form id="register-form" class="stack-form" novalidate>
+        <label class="field-group">
+          <span class="field-label">Display Name</span>
+          <input id="display-name" name="displayName" type="text" class="text-input" placeholder="Alex Student" required>
+        </label>
+
+        <label class="field-group">
+          <span class="field-label">Email</span>
+          <input id="email" name="email" type="email" class="text-input" placeholder="you@example.com" required>
+        </label>
+
+        <label class="field-group">
+          <span class="field-label">Password</span>
+          <input id="password" name="password" type="password" class="text-input" placeholder="At least 8 characters" minlength="8" required>
+        </label>
+
+        <div id="register-error" class="alert alert-error" role="alert" hidden></div>
+        <div id="register-success" class="alert alert-success" role="status" hidden></div>
+
+        <button id="register-btn" type="submit" class="btn btn-primary">Create Account</button>
+      </form>
+
+      <p class="auth-footer-text">
+        Already have an account? <a href="./login.html">Sign in</a>
+      </p>
+    </section>
+  </main>
+
+  <script type="module" src="./js/register.js"></script>
+</body>
+</html>
