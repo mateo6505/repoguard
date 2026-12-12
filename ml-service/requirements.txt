@@ -1,0 +1,8 @@
+# Owner: feature/engine-ml | Purpose: Python dependencies for ml-service
+fastapi
+uvicorn
+scikit-learn
+pandas
+pydantic
+pytest
+httpx

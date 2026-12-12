@@ -1,0 +1,31 @@
+# Environment & secrets
+.env
+.env.*
+!.env.example
+
+# Java / Maven
+target/
+*.jar
+*.war
+*.class
+.mvn/timing.properties
+
+# Python / ML
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+*.pkl
+*.joblib
+*.onnx
+
+# Node / Frontend
+node_modules/
+
+# IDEs & OS
+.idea/
+*.iml
+.vscode/
+.DS_Store
+Thumbs.db

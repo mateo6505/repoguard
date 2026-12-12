@@ -1,0 +1,23 @@
+# Conventions
+
+- **Language:** Everything (code, comments, docs, commits) in English.
+- **Java:**
+  - Packages: `lowercase`
+  - Classes/Records/Enums/Interfaces: `PascalCase` (no `I` prefix on interfaces)
+  - Methods/Variables: `camelCase`
+  - Constants: `UPPER_SNAKE`
+  - Suffixes: `Controller`, `Service`, `Repository`, `Entity`, `Dto`, `Scanner`
+- **REST & JSON:**
+  - Lowercase plural paths under `/api`
+  - JSON fields: `camelCase`
+  - Enum values: `UPPER_SNAKE`
+- **SQL & Flyway:**
+  - `snake_case` plural table names
+  - Flyway migrations: `V1__init.sql`, `V2__...sql`
+- **Python (`ml-service`):** PEP8, `snake_case`.
+- **Frontend:**
+  - Filenames and CSS classes: `kebab-case`
+  - JS variables/functions: `camelCase`
+- **Git:**
+  - Branches: `feature/<area>-<topic>`
+  - Commits: Conventional Commits (`feat:`, `fix:`, `docs:`, `test:`, `chore:`)

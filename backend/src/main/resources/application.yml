@@ -1,0 +1,20 @@
+spring:
+  application:
+    name: repoguard
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/repoguard}
+    username: ${DB_USER:repoguard}
+    password: ${DB_PASSWORD:repoguard}
+  jpa:
+    hibernate:
+      ddl-auto: validate
+  flyway:
+    enabled: true
+
+repoguard:
+  jwt:
+    secret: ${JWT_SECRET}
+  tools:
+    mode: docker
+  ml:
+    base-url: http://localhost:8000
