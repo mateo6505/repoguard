@@ -13,8 +13,12 @@ spring:
 
 repoguard:
   jwt:
-    secret: ${JWT_SECRET}
+    secret: ${JWT_SECRET:change-me-dev-secret-key}
   tools:
     mode: docker
   ml:
-    base-url: http://localhost:8000
+    base-url: ${ML_BASE_URL:http://localhost:8000}
+  scan:
+    timeout-seconds: 120
+  rate-limit:
+    max-requests-per-minute: 10
