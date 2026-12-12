@@ -1,1 +1,54 @@
-<!-- Owner: feature/frontend-ui | Purpose: User login page -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login — RepoGuard</title>
+  <link rel="stylesheet" href="./css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="./index.html" class="brand">
+        <span class="brand-mark" aria-hidden="true">RG</span>
+        <span class="brand-name">RepoGuard</span>
+      </a>
+      <nav class="nav-links" aria-label="Auth navigation">
+        <a href="./login.html" class="nav-link active">Login</a>
+        <a href="./register.html" class="nav-link">Register</a>
+        <span id="mode-badge" class="mode-pill">Mock Mode</span>
+        <button id="theme-toggle" type="button" class="btn btn-ghost btn-sm">Dark Mode</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container main-content auth-main">
+    <section class="card auth-card">
+      <h1>Sign in to RepoGuard</h1>
+      <p class="subtitle">Log in to scan GitHub repositories and view your security reports.</p>
+
+      <form id="login-form" class="stack-form" novalidate>
+        <label class="field-group">
+          <span class="field-label">Email</span>
+          <input id="email" name="email" type="email" class="text-input" placeholder="you@example.com" required>
+        </label>
+
+        <label class="field-group">
+          <span class="field-label">Password</span>
+          <input id="password" name="password" type="password" class="text-input" placeholder="Enter your password" required>
+        </label>
+
+        <div id="login-error" class="alert alert-error" role="alert" hidden></div>
+
+        <button id="login-btn" type="submit" class="btn btn-primary">Sign In</button>
+      </form>
+
+      <p class="auth-footer-text">
+        Don't have an account? <a href="./register.html">Create one</a>
+      </p>
+    </section>
+  </main>
+
+  <script type="module" src="./js/login.js"></script>
+</body>
+</html>

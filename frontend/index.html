@@ -1,1 +1,15 @@
-<!-- Owner: feature/frontend-ui | Purpose: Landing page and entry redirect -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>RepoGuard</title>
+  <script type="module">
+    import { getToken } from "./js/api.js";
+    window.location.replace(getToken() ? "./dashboard.html" : "./login.html");
+  </script>
+</head>
+<body>
+  <p>Redirecting to <a href="./login.html">login</a>...</p>
+</body>
+</html>

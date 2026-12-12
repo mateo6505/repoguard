@@ -1,1 +1,91 @@
-<!-- Owner: feature/frontend-ui | Purpose: Dashboard with new-scan form and recent scans -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard — RepoGuard</title>
+  <link rel="stylesheet" href="./css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="./dashboard.html" class="brand">
+        <span class="brand-mark" aria-hidden="true">RG</span>
+        <span class="brand-name">RepoGuard</span>
+      </a>
+      <nav class="nav-links" aria-label="Main navigation">
+        <a href="./dashboard.html" class="nav-link active">Dashboard</a>
+        <a href="./history.html" class="nav-link">History</a>
+        <span id="nav-user-name" class="meta-text"></span>
+        <span id="mode-badge" class="mode-pill">Mock Mode</span>
+        <button id="theme-toggle" type="button" class="btn btn-ghost btn-sm">Dark Mode</button>
+        <button id="logout-btn" type="button" class="btn btn-secondary btn-sm">Logout</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container main-content">
+    <section class="card">
+      <h1>Scan a public GitHub repository</h1>
+      <p class="subtitle">
+        Submit a repository URL to run Semgrep, Gitleaks, and Trivy, plus get a recommended CI/CD pipeline.
+      </p>
+
+      <form id="scan-form" class="scan-form" novalidate>
+        <label for="repo-url" class="field-label">GitHub Repository URL</label>
+        <div class="input-row">
+          <input
+            id="repo-url"
+            name="repoUrl"
+            type="url"
+            class="text-input"
+            placeholder="https://github.com/owner/repository"
+            autocomplete="url"
+            required
+          >
+          <button id="submit-btn" type="submit" class="btn btn-primary">Start Scan</button>
+        </div>
+        <p class="help-text">
+          Only public <code>https://github.com/owner/repo</code> URLs are accepted.
+          <button id="fill-demo-btn" type="button" class="link-button">Use demo repo URL</button>
+        </p>
+        <div id="form-error" class="alert alert-error" role="alert" hidden></div>
+      </form>
+    </section>
+
+    <section class="card">
+      <div class="toolbar">
+        <h2>Recent Scans</h2>
+        <a href="./history.html" class="btn btn-secondary btn-sm">View All History</a>
+      </div>
+
+      <div id="recent-error" class="alert alert-error" role="alert" hidden></div>
+      <div id="recent-loading" class="empty-state">Loading recent scans...</div>
+      <div id="recent-empty" class="empty-state" hidden>No scans yet. Submit a repository above to start.</div>
+
+      <div class="table-wrapper">
+        <table id="recent-table" class="data-table" hidden>
+          <thead>
+            <tr>
+              <th>Repository</th>
+              <th>Status</th>
+              <th>Findings</th>
+              <th>Created</th>
+              <th>Report</th>
+            </tr>
+          </thead>
+          <tbody id="recent-tbody"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <span>RepoGuard — Static Security Check &amp; CI/CD Recommender</span>
+    </div>
+  </footer>
+
+  <script type="module" src="./js/dashboard.js"></script>
+</body>
+</html>

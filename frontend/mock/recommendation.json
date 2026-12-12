@@ -1,0 +1,11 @@
+{
+  "recommendations": [
+    {
+      "templateId": "java-maven",
+      "name": "Java Maven CI + Security Pipeline",
+      "confidence": 0.89,
+      "reason": "Detected pom.xml and Java source files under src/main/java, plus dependency and secret findings.",
+      "yaml": "name: Java CI with RepoGuard\n\non:\n  push:\n    branches: [ main ]\n  pull_request:\n    branches: [ main ]\n\njobs:\n  build-and-scan:\n    runs-on: ubuntu-latest\n    steps:\n      - uses: actions/checkout@v4\n      - name: Set up JDK 21\n        uses: actions/setup-java@v4\n        with:\n          java-version: '21'\n          distribution: 'temurin'\n          cache: maven\n      - name: Build and test\n        run: mvn -B verify\n      - name: Run Trivy vulnerability scanner\n        uses: aquasecurity/trivy-action@master\n        with:\n          scan-type: 'fs'\n          severity: 'CRITICAL,HIGH'\n"
+    }
+  ]
+}

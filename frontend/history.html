@@ -1,1 +1,72 @@
-<!-- Owner: feature/frontend-ui | Purpose: User scan history list -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Scan History — RepoGuard</title>
+  <link rel="stylesheet" href="./css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="./dashboard.html" class="brand">
+        <span class="brand-mark" aria-hidden="true">RG</span>
+        <span class="brand-name">RepoGuard</span>
+      </a>
+      <nav class="nav-links" aria-label="Main navigation">
+        <a href="./dashboard.html" class="nav-link">Dashboard</a>
+        <a href="./history.html" class="nav-link active">History</a>
+        <span id="nav-user-name" class="meta-text"></span>
+        <span id="mode-badge" class="mode-pill">Mock Mode</span>
+        <button id="theme-toggle" type="button" class="btn btn-ghost btn-sm">Dark Mode</button>
+        <button id="logout-btn" type="button" class="btn btn-secondary btn-sm">Logout</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container main-content">
+    <section class="card">
+      <div class="toolbar">
+        <div>
+          <h1>Scan History</h1>
+          <p class="subtitle">Your past repository scans, newest first.</p>
+        </div>
+        <div class="toolbar-actions">
+          <button id="refresh-btn" type="button" class="btn btn-secondary btn-sm">Refresh</button>
+          <a href="./dashboard.html" class="btn btn-primary btn-sm">New Scan</a>
+        </div>
+      </div>
+
+      <div id="history-error" class="alert alert-error" role="alert" hidden></div>
+      <div id="history-loading" class="empty-state">Loading scans...</div>
+      <div id="history-empty" class="empty-state" hidden>
+        No scans recorded yet. Start by scanning a public GitHub repository.
+      </div>
+
+      <div class="table-wrapper">
+        <table id="history-table" class="data-table" hidden>
+          <thead>
+            <tr>
+              <th>Repository</th>
+              <th>Status</th>
+              <th>Findings</th>
+              <th>Created</th>
+              <th>Finished</th>
+              <th>Report</th>
+            </tr>
+          </thead>
+          <tbody id="history-tbody"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <span>RepoGuard — Static Security Check &amp; CI/CD Recommender</span>
+    </div>
+  </footer>
+
+  <script type="module" src="./js/history.js"></script>
+</body>
+</html>

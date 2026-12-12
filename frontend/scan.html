@@ -1,1 +1,190 @@
-<!-- Owner: feature/frontend-ui | Purpose: Scan detail view with findings and ML recommendation -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Scan Report — RepoGuard</title>
+  <link rel="stylesheet" href="./css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="./dashboard.html" class="brand">
+        <span class="brand-mark" aria-hidden="true">RG</span>
+        <span class="brand-name">RepoGuard</span>
+      </a>
+      <nav class="nav-links" aria-label="Main navigation">
+        <a href="./dashboard.html" class="nav-link">Dashboard</a>
+        <a href="./history.html" class="nav-link">History</a>
+        <span id="nav-user-name" class="meta-text"></span>
+        <span id="mode-badge" class="mode-pill">Mock Mode</span>
+        <button id="theme-toggle" type="button" class="btn btn-ghost btn-sm">Dark Mode</button>
+        <button id="logout-btn" type="button" class="btn btn-secondary btn-sm">Logout</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container main-content">
+    <div id="page-error" class="alert alert-error" role="alert" hidden></div>
+
+    <section class="card scan-summary-card" aria-label="Scan status">
+      <div class="scan-header">
+        <div>
+          <p class="eyebrow">Scan Report</p>
+          <h1 id="repo-title" class="scan-repo-heading">Loading scan...</h1>
+          <p id="scan-id-text" class="meta-text"></p>
+        </div>
+        <div class="scan-header-actions">
+          <span id="scan-status-slot"></span>
+          <button id="export-json-btn" type="button" class="btn btn-secondary btn-sm" disabled>Export JSON</button>
+          <button id="export-sarif-btn" type="button" class="btn btn-secondary btn-sm" disabled>Export SARIF</button>
+        </div>
+      </div>
+
+      <ol id="progress-steps" class="progress-steps" aria-label="Scan progress">
+        <li data-stage="QUEUED" class="progress-step">1. Queued</li>
+        <li data-stage="CLONING" class="progress-step">2. Cloning</li>
+        <li data-stage="SCANNING" class="progress-step">3. Scanning</li>
+        <li data-stage="COMPLETED" class="progress-step">4. Completed</li>
+      </ol>
+
+      <dl class="meta-grid">
+        <div>
+          <dt>Created</dt>
+          <dd id="created-at">—</dd>
+        </div>
+        <div>
+          <dt>Finished</dt>
+          <dd id="finished-at">—</dd>
+        </div>
+        <div>
+          <dt>Total Findings</dt>
+          <dd id="findings-count">—</dd>
+        </div>
+      </dl>
+
+      <div id="tool-runs-section" class="tool-runs-section" hidden>
+        <h2 class="section-subtitle">Scanner Tool Runs</h2>
+        <div id="tool-runs-grid" class="tool-runs-grid"></div>
+      </div>
+
+      <div id="scan-failure-box" class="alert alert-error" role="alert" hidden></div>
+    </section>
+
+    <section id="results-section" hidden>
+      <div id="gate-banner" class="alert" role="status"></div>
+
+      <div class="severity-summary-grid" aria-label="Severity summary">
+        <div class="card stat-card stat-critical">
+          <span class="stat-label">Critical</span>
+          <strong id="count-critical" class="stat-value">0</strong>
+        </div>
+        <div class="card stat-card stat-high">
+          <span class="stat-label">High</span>
+          <strong id="count-high" class="stat-value">0</strong>
+        </div>
+        <div class="card stat-card stat-medium">
+          <span class="stat-label">Medium</span>
+          <strong id="count-medium" class="stat-value">0</strong>
+        </div>
+        <div class="card stat-card stat-low">
+          <span class="stat-label">Low</span>
+          <strong id="count-low" class="stat-value">0</strong>
+        </div>
+      </div>
+
+      <section id="recommendation-card" class="card" hidden>
+        <div class="toolbar">
+          <div>
+            <h2>Recommended CI/CD Pipeline</h2>
+            <p id="rec-name" class="rec-name"></p>
+          </div>
+          <div class="toolbar-actions">
+            <span id="rec-confidence" class="badge category-code"></span>
+            <button id="copy-yaml-btn" type="button" class="btn btn-secondary btn-sm">Copy YAML</button>
+          </div>
+        </div>
+        <p id="rec-reason" class="subtitle"></p>
+        <pre id="rec-yaml" class="yaml-block"></pre>
+      </section>
+
+      <section class="card">
+        <div class="toolbar">
+          <h2>Findings</h2>
+          <div class="filters">
+            <label class="filter-group">
+              <span>Severity</span>
+              <select id="filter-severity" class="select-input">
+                <option value="">All severities</option>
+                <option value="CRITICAL">CRITICAL</option>
+                <option value="HIGH">HIGH</option>
+                <option value="MEDIUM">MEDIUM</option>
+                <option value="LOW">LOW</option>
+              </select>
+            </label>
+
+            <label class="filter-group">
+              <span>Category</span>
+              <select id="filter-category" class="select-input">
+                <option value="">All categories</option>
+                <option value="SECRET">SECRET</option>
+                <option value="DEPENDENCY">DEPENDENCY</option>
+                <option value="CODE">CODE</option>
+                <option value="CONFIG">CONFIG</option>
+              </select>
+            </label>
+
+            <label class="filter-group">
+              <span>Tool</span>
+              <select id="filter-tool" class="select-input">
+                <option value="">All tools</option>
+                <option value="SEMGREP">SEMGREP</option>
+                <option value="GITLEAKS">GITLEAKS</option>
+                <option value="TRIVY">TRIVY</option>
+              </select>
+            </label>
+
+            <label class="filter-group">
+              <span>Sort</span>
+              <select id="sort-severity" class="select-input">
+                <option value="desc">Severity: High to Low</option>
+                <option value="asc">Severity: Low to High</option>
+              </select>
+            </label>
+          </div>
+        </div>
+
+        <div id="findings-empty" class="empty-state" hidden>
+          No findings match the selected filters.
+        </div>
+
+        <div class="table-wrapper">
+          <table id="findings-table" class="data-table">
+            <thead>
+              <tr>
+                <th>Severity</th>
+                <th>Tool</th>
+                <th>Rule ID</th>
+                <th>Category</th>
+                <th>File</th>
+                <th>Line</th>
+                <th>Title &amp; Remediation</th>
+                <th>Snippet</th>
+              </tr>
+            </thead>
+            <tbody id="findings-tbody"></tbody>
+          </table>
+        </div>
+      </section>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <span>RepoGuard — Static Security Check &amp; CI/CD Recommender</span>
+    </div>
+  </footer>
+
+  <script type="module" src="./js/scan.js"></script>
+</body>
+</html>

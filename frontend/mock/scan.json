@@ -1,0 +1,29 @@
+{
+  "id": "550e8400-e29b-41d4-a716-446655440000",
+  "repoUrl": "https://github.com/demo-org/vulnerable-java-app",
+  "status": "COMPLETED",
+  "createdAt": "2026-12-12T10:00:00Z",
+  "finishedAt": "2026-12-12T10:00:18Z",
+  "findingsCount": 6,
+  "error": null,
+  "toolRuns": [
+    {
+      "tool": "SEMGREP",
+      "status": "OK",
+      "durationMs": 4210,
+      "error": null
+    },
+    {
+      "tool": "GITLEAKS",
+      "status": "OK",
+      "durationMs": 1850,
+      "error": null
+    },
+    {
+      "tool": "TRIVY",
+      "status": "OK",
+      "durationMs": 6340,
+      "error": null
+    }
+  ]
+}
