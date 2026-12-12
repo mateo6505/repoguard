@@ -8,4 +8,4 @@ Recommends a GitHub Actions CI/CD pipeline template from a repository's file str
 
 ## Model & Evaluation
 - Classifier: scikit-learn (DecisionTreeClassifier or RandomForestClassifier)
-- Held-out accuracy: *TBD after training in `train/train.py`*
+- Held-out accuracy: `0.67` (on 25% test split of the 24-row starter dataset in `data/repos.csv`)
