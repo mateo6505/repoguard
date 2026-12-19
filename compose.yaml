@@ -24,12 +24,16 @@ services:
     build: ./backend
     ports:
       - "8080:8080"
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock
+      - /tmp:/tmp
     environment:
       DB_URL: jdbc:postgresql://postgres:5432/${POSTGRES_DB:-repoguard}
       DB_USER: ${POSTGRES_USER:-repoguard}
       DB_PASSWORD: ${POSTGRES_PASSWORD:-repoguard}
       JWT_SECRET: ${JWT_SECRET:-change-me}
       REPOGUARD_ML_BASE_URL: http://ml-service:8000
+      GEMINI_API_KEY: ${GEMINI_API_KEY:-}
     depends_on:
       postgres:
         condition: service_healthy

@@ -6,8 +6,10 @@ import com.repoguard.contract.Finding;
 import com.repoguard.contract.Role;
 import com.repoguard.contract.Severity;
 import com.repoguard.contract.Tool;
+import com.repoguard.recommendation.AiAdvisorService;
 import jakarta.validation.Valid;
 import java.util.List;
+import java.util.Map;
 import java.util.UUID;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.MediaType;
@@ -28,10 +30,12 @@ public class ScanController {
 
     private final ScanService scanService;
     private final RateLimiter rateLimiter;
+    private final AiAdvisorService aiAdvisorService;
 
-    public ScanController(ScanService scanService, RateLimiter rateLimiter) {
+    public ScanController(ScanService scanService, RateLimiter rateLimiter, AiAdvisorService aiAdvisorService) {
         this.scanService = scanService;
         this.rateLimiter = rateLimiter;
+        this.aiAdvisorService = aiAdvisorService;
     }
 
     @PostMapping
@@ -76,6 +80,29 @@ public class ScanController {
         return ResponseEntity.ok()
                 .contentType(MediaType.APPLICATION_JSON)
                 .body(json);
+    }
+
+    @PostMapping("/{id}/ai-advice")
+    public Map<String, String> getAiAdvice(@AuthenticationPrincipal Jwt jwt, @PathVariable UUID id) {
+        UUID userId = UUID.fromString(jwt.getSubject());
+        Role role = extractRole(jwt);
+        ScanDto scan = scanService.getScan(id, userId, role);
+        List<Finding> findings = scanService.getFindings(id, userId, role, null, null, null);
+        return aiAdvisorService.advise(scan, findings);
+    }
+
+    @GetMapping("/{id}/export")
+    public ResponseEntity<Map<String, Object>> exportScan(
+            @AuthenticationPrincipal Jwt jwt,
+            @PathVariable UUID id,
+            @RequestParam(defaultValue = "json") String format) {
+        UUID userId = UUID.fromString(jwt.getSubject());
+        Role role = extractRole(jwt);
+        ScanDto scan = scanService.getScan(id, userId, role);
+        List<Finding> findings = scanService.getFindings(id, userId, role, null, null, null);
+        return ResponseEntity.ok()
+                .header("Content-Disposition", "attachment; filename=\"repoguard-" + id + "." + format + "\"")
+                .body(Map.of("scan", scan, "findings", findings));
     }
 
     private Role extractRole(Jwt jwt) {

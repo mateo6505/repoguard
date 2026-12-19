@@ -1,4 +1,4 @@
-import { exportScan, getFindings, getRecommendation, getScan, requireAuth } from "./api.js";
+import { exportScan, getAiAdvice, getFindings, getRecommendation, getScan, requireAuth } from "./api.js";
 import { POLL_INTERVAL_MS, SEVERITY_ORDER, USE_MOCK } from "./config.js";
 import {
   clearError,
@@ -303,6 +303,27 @@ document.addEventListener("DOMContentLoaded", () => {
   document.getElementById("filter-category").addEventListener("change", loadFilteredFindings);
   document.getElementById("filter-tool").addEventListener("change", loadFilteredFindings);
   document.getElementById("sort-severity").addEventListener("change", loadFilteredFindings);
+
+  const askAiBtn = document.getElementById("ask-ai-btn");
+  if (askAiBtn) {
+    askAiBtn.addEventListener("click", async () => {
+      if (!activeScanId) return;
+      const out = document.getElementById("ai-advice-output");
+      askAiBtn.disabled = true;
+      askAiBtn.textContent = "Analyzing...";
+      try {
+        const res = await getAiAdvice(activeScanId);
+        out.textContent = res.advice || "No advice returned.";
+        out.hidden = false;
+      } catch (err) {
+        out.textContent = err.message || "Failed to get AI advice.";
+        out.hidden = false;
+      } finally {
+        askAiBtn.disabled = false;
+        askAiBtn.textContent = "Ask AI for Security Advice";
+      }
+    });
+  }
 
   const copyBtn = document.getElementById("copy-yaml-btn");
   copyBtn.addEventListener("click", async () => {
