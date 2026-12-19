@@ -379,3 +379,19 @@ export async function exportScan(scanId, format) {
   const blob = await response.blob();
   triggerBlobDownload(blob, `repoguard-${scanId}.${safeFormat}.json`);
 }
+
+export async function getAiAdvice(scanId) {
+  if (USE_MOCK) {
+    return {
+      advice:
+        "1. Security Posture: Mock mode is active. Switch USE_MOCK to false in js/config.js to get live Gemini advice.\n" +
+        "2. Top Fixes:\n- Rotate any exposed secrets and move them to environment variables.\n- Update vulnerable dependencies.\n" +
+        "3. CI/CD: Run Semgrep, Gitleaks, and Trivy on every Pull Request."
+    };
+  }
+  return fetchJson(
+    `${API_BASE_URL}/scans/${encodeURIComponent(scanId)}/ai-advice`,
+    { method: "POST" },
+    true
+  );
+}
